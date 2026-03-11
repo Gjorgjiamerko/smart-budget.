@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<title>Smart Budget App</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#eef2f7;
+text-align:center;
+}
+
+.container{
+width:450px;
+margin:auto;
+margin-top:40px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+color:#2c3e50;
+}
+
+.balance{
+font-size:24px;
+margin:20px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px;
+}
+
+button{
+padding:10px 20px;
+background:#3498db;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.list{
+margin-top:20px;
+text-align:left;
+}
+
+.transaction{
+padding:10px;
+border-bottom:1px solid #ddd;
+}
+
+.income{
+color:green;
+}
+
+.expense{
+color:red;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Smart Budget</h1>
+
+<div class="balance">
+Balanca: <span id="balance">0</span> €
+</div>
+
+<input type="text" id="desc" placeholder="Pershkrimi">
+
+<input type="number" id="amount" placeholder="Shuma (+ te ardhura / - shpenzim)">
+
+<br>
+
+<button onclick="addTransaction()">Shto</button>
+
+<div class="list" id="list"></div>
+
+</div>
+
+<script>
+
+let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+function updateUI(){
+
+let list = document.getElementById("list");
+let balance = 0;
+
+list.innerHTML="";
+
+transactions.forEach(t => {
+
+balance += Number(t.amount);
+
+let div = document.createElement("div");
+
+div.className="transaction";
+
+div.innerHTML = t.desc + " : " + t.amount + " €";
+
+if(t.amount > 0){
+div.classList.add("income");
+}else{
+div.classList.add("expense");
+}
+
+list.appendChild(div);
+
+});
+
+document.getElementById("balance").innerText = balance;
+
+localStorage.setItem("transactions", JSON.stringify(transactions));
+
+}
+
+function addTransaction(){
+
+let desc = document.getElementById("desc").value;
+let amount = document.getElementById("amount").value;
+
+if(desc === "" || amount === ""){
+alert("Ploteso fushat");
+return;
+}
+
+transactions.push({desc, amount});
+
+updateUI();
+
+document.getElementById("desc").value="";
+document.getElementById("amount").value="";
+
+}
+
+updateUI();
+
+</script>
+
+</body>
+</html>
